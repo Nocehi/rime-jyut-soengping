@@ -14,7 +14,7 @@ end
 
 local function hanzi_number(n)
   if n < 10 then return digits[n] end
-  local tens, ones = n // 10, n % 10
+  local tens, ones = math.floor(n / 10), n % 10
   local s = (tens == 1 and "" or digits[tens]) .. "十"
   if ones > 0 then s = s .. digits[ones] end
   return s

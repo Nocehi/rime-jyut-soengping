@@ -26,11 +26,16 @@ function select.fini(env)
 end
 
 local function pick(text, which)
-    if utf8.len(text) <= 1 then return text end
+    local len = utf8.len(text)
+    if not len or len <= 1 then return text end
     if which == 'first' then
-        return text:sub(1, utf8.offset(text, 2) - 1)
+        local second = utf8.offset(text, 2)
+        if not second then return text end
+        return text:sub(1, second - 1)
     else
-        return text:sub(utf8.offset(text, -1))
+        local last = utf8.offset(text, -1)
+        if not last then return text end
+        return text:sub(last)
     end
 end
 
@@ -73,7 +78,8 @@ function select.func(key, env)
 
     if which then
         local cand = context:get_selected_candidate()
-        if not cand or utf8.len(cand.text) < 2 then return 2 end
+        local len = cand and utf8.len(cand.text)
+        if not len or len < 2 then return 2 end
         engine:commit_text(pick(cand.text, which))
         context:clear()
         return 1
